@@ -1,5 +1,6 @@
 // /api/user/:id - get
 
+import dbConfig from "@/configurations/db.config";
 import { NextResponse } from "next/server";
 
 const users = [
@@ -102,5 +103,9 @@ export async function GET(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
+  await dbConfig();
   const { id } = await params;
+  const findElemIndex = users.findIndex((item) => item.id == id);
+  users.splice(findElemIndex, 1);
+  return NextResponse.json({ success: true, users: users });
 }
